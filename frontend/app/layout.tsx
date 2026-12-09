@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Sidebar from "@/components/Sidebar";
+import AuthGate from "@/components/AuthGate";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,8 +15,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="flex min-h-screen flex-col bg-slate-50 text-slate-900 md:flex-row">
-        <Sidebar />
-        <main className="flex-1 p-6 md:p-8">{children}</main>
+        <AuthGate>{children}</AuthGate>
       </body>
     </html>
   );

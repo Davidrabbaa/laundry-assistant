@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { supabase } from "@/lib/supabase";
 
 const links = [
   { href: "/", label: "Dashboard" },
@@ -34,6 +35,13 @@ export default function Sidebar() {
           </Link>
         ))}
       </nav>
+      <button
+        type="button"
+        onClick={() => supabase.auth.signOut({ scope: "local" })}
+        className="mt-4 rounded-md px-3 py-2 text-sm text-slate-600 hover:bg-slate-100"
+      >
+        Log out
+      </button>
     </aside>
   );
 }
